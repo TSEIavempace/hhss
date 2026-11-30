@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examen Oficial Tipo Test — Habilidades Sociales (Temas 1 y 2)</title>
+  <!-- Tipografía Inter para máxima legibilidad académica -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Barra superior fija (sticky) con progreso, contadores y botón rápido -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Identificador y contadores -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center font-extrabold text-xs sm:text-sm shrink-0 shadow-sm">
+            FP
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">
+              Examen Oficial Tipo Test — Habilidades Sociales (Temas 1 y 2)
+            </h1>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-slate-500 mt-0.5">
+              <span>
+                Respondidas: <strong id="header-answered" class="text-blue-600">0</strong>/40
+              </span>
+              <span>
+                En blanco: <strong id="header-blank" class="text-slate-700">40</strong>
+              </span>
+              <span>
+                Marcadas: <strong id="header-flagged" class="text-amber-600">0</strong>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botones rápidos de cabecera -->
+        <div class="flex items-center gap-2">
+          <button
+            id="header-submit-btn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition"
+          >
+            Finalizar examen
+          </button>
+
+          <button
+            id="header-restart-btn"
+            type="button"
+            class="hidden px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition"
+          >
+            Realizar nuevo intento
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de progreso visual -->
+      <div class="mt-3 w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+        <div
+          id="progress-bar"
+          class="bg-gradient-to-r from-blue-600 to-indigo-500 h-2 rounded-full transition-all duration-300 ease-out"
+          style="width: 0%"
+        ></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Cabecera informativa del simulacro -->
+    <section id="intro-banner" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 mb-6">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 text-blue-700 border border-blue-100">
+          Examen Oficial · Temas 1 y 2
+        </span>
+        <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+          4 opciones elaboradas (a, b, c, d)
+        </span>
+      </div>
+
+      <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+        Examen Oficial Tipo Test — Habilidades Sociales (Temas 1 y 2)
+      </h2>
+      <p class="text-sm sm:text-base font-medium text-blue-700 mt-1">
+        40 preguntas · 4 opciones elaboradas · Penalización: 3 fallos restan 1 acierto · Máx. 100 puntos
+      </p>
+
+      <!-- Resumen del baremo -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-5 pt-4 border-t border-slate-100">
+        <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Máximo</div>
+          <div class="text-sm font-bold text-slate-900 mt-0.5">100 puntos</div>
+        </div>
+        <div class="rounded-xl bg-emerald-50/70 border border-emerald-200/70 p-3">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">Acierto</div>
+          <div class="text-sm font-bold text-emerald-900 mt-0.5">+2,50 pts</div>
+        </div>
+        <div class="rounded-xl bg-rose-50/70 border border-rose-200/70 p-3">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-rose-700">Penalización</div>
+          <div class="text-sm font-bold text-rose-900 mt-0.5">3 errores = &minus;1 acierto</div>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">En blanco</div>
+          <div class="text-sm font-bold text-slate-900 mt-0.5">No penaliza (0 pts)</div>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-500 mt-3 leading-relaxed">
+        Puedes hacer clic de nuevo sobre una opción seleccionada para <strong>desmarcarla y dejarla en blanco</strong>, y usar la bandera <strong>Marcar pregunta</strong> para señalar dudas y revisarlas antes de entregar.
+      </p>
+    </section>
+
+    <!-- Panel de resultados (visible tras corregir) -->
+    <section id="results-panel" class="hidden bg-white rounded-2xl border border-slate-200 shadow-md p-5 sm:p-8 mb-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-200">
+        <div>
+          <div class="flex flex-wrap items-center gap-2.5 mb-2">
+            <span id="grade-badge" class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider">
+              <!-- Suspenso / Aprobado / Notable / Sobresaliente -->
+            </span>
+            <span class="text-xs font-medium text-slate-500">Corrección completada</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            Resultados del simulacro
+          </h2>
+          <p id="result-message" class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+            <!-- Mensaje dinámico -->
+          </p>
+        </div>
+
+        <!-- Tarjetas de Puntuación / 100 y Nota / 10 -->
+        <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl px-4 sm:px-5 py-4 text-center min-w-[130px]">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Puntuación / 100</div>
+            <div id="score-100" class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">0,00</div>
+            <div class="text-xs text-slate-500 mt-0.5">de 100 pts</div>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 rounded-2xl px-4 sm:px-5 py-4 text-center min-w-[115px]">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Nota / 10</div>
+            <div id="score-10" class="text-3xl sm:text-4xl font-extrabold text-blue-700 mt-1">0,00</div>
+            <div class="text-xs text-blue-500 mt-0.5">equivalente</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjetas de resumen estadístico -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-6">
+        <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4">
+          <div class="text-xs font-semibold text-emerald-700 uppercase">Aciertos</div>
+          <div id="stat-correct" class="text-2xl font-extrabold text-emerald-800 mt-1">0</div>
+          <div id="stat-correct-pts" class="text-xs text-emerald-700/80 mt-0.5">+0,00 pts</div>
+        </div>
+        <div class="rounded-xl bg-rose-50 border border-rose-200 p-4">
+          <div class="text-xs font-semibold text-rose-700 uppercase">Fallos</div>
+          <div id="stat-wrong" class="text-2xl font-extrabold text-rose-800 mt-1">0</div>
+          <div class="text-xs text-rose-700/80 mt-0.5">3 fallos = &minus;1 acierto</div>
+        </div>
+        <div class="rounded-xl bg-slate-100 border border-slate-200 p-4">
+          <div class="text-xs font-semibold text-slate-600 uppercase">En blanco</div>
+          <div id="stat-blank" class="text-2xl font-extrabold text-slate-800 mt-1">0</div>
+          <div class="text-xs text-slate-500 mt-0.5">0,00 pts</div>
+        </div>
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-4">
+          <div class="text-xs font-semibold text-amber-800 uppercase">Penalización</div>
+          <div id="stat-penalty-pts" class="text-2xl font-extrabold text-amber-900 mt-1">&minus;0,00 pts</div>
+          <div id="stat-penalty-net" class="text-xs text-amber-800/80 mt-0.5">0,00 aciertos restados</div>
+        </div>
+      </div>
+
+      <!-- Fórmula aplicada y botón de reinicio -->
+      <div class="mt-6 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <p id="formula-detail" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+        <button
+          id="results-restart-btn"
+          type="button"
+          class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white text-sm font-semibold shadow-sm transition shrink-0"
+        >
+          Realizar nuevo intento
+        </button>
+      </div>
+
+      <!-- Filtros interactivos de revisión -->
+      <div class="mt-6 pt-5 border-t border-slate-200">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">
+          Filtrar revisión completa
+        </div>
+        <div id="filter-buttons" class="flex flex-wrap gap-2">
+          <button type="button" data-filter="all" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+            Todas (<span id="count-all">40</span>)
+          </button>
+          <button type="button" data-filter="correct" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+            Acertadas (<span id="count-correct">0</span>)
+          </button>
+          <button type="button" data-filter="wrong" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+            Falladas (<span id="count-wrong">0</span>)
+          </button>
+          <button type="button" data-filter="blank" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+            En blanco (<span id="count-blank">0</span>)
+          </button>
+          <button type="button" data-filter="flagged" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+            Marcadas (<span id="count-flagged">0</span>)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Aviso cuando un filtro no tiene resultados -->
+    <div id="empty-filter-msg" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center mb-6">
+      <p class="text-slate-600 font-medium text-sm">No hay preguntas que coincidan con este filtro.</p>
+    </div>
+
+    <!-- Contenedor de las 40 preguntas -->
+    <form id="exam-container" class="space-y-5" novalidate>
+      <!-- Renderizado dinámicamente -->
+    </form>
+
+    <!-- Barra inferior de entrega -->
+    <div id="bottom-actions" class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+      <div class="text-sm text-slate-600 text-center sm:text-left">
+        Respondidas: <strong id="bottom-answered" class="text-blue-600">0</strong> / <strong>40</strong>
+        · En blanco: <strong id="bottom-blank" class="text-slate-800">40</strong>
+        · Marcadas: <strong id="bottom-flagged" class="text-amber-600">0</strong>
+      </div>
+      <button
+        id="bottom-submit-btn"
+        type="button"
+        class="w-full sm:w-auto px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-semibold text-sm shadow-sm transition"
+      >
+        Finalizar y corregir examen
+      </button>
+    </div>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="border-t border-slate-200 bg-white mt-12">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 text-center text-xs text-slate-500">
+      Examen Oficial Tipo Test — Habilidades Sociales (Temas 1 y 2) · 40 Preguntas · 4 Opciones (a, b, c, d)
+    </div>
+  </footer>
+
+  <!-- Modal de confirmación personalizado (sin alert ni confirm nativos) -->
+  <div
+    id="confirm-modal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+          </svg>
+        </div>
+        <div>
+          <h3 id="modal-title" class="text-lg font-bold text-slate-900">
+            ¿Deseas corregir el examen ahora?
+          </h3>
+          <p id="modal-description" class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+            <!-- Texto dinámico con preguntas en blanco y/o marcadas -->
+          </p>
+        </div>
+      </div>
+      <div class="mt-6 flex flex-col-reverse sm:flex-row justify-end gap-2.5">
+        <button
+          id="modal-cancel-btn"
+          type="button"
+          class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition"
+        >
+          Volver a revisar
+        </button>
+        <button
+          id="modal-confirm-btn"
+          type="button"
+          class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition"
+        >
+          Corregir igualmente
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lógica completa del simulacro -->
+  <script>
+    /**
+     * Banco oficial de 40 preguntas con 4 opciones elaboradas (a, b, c, d),
+     * divididas en 4 bloques temáticos con retroalimentación fundamentada.
+     */
+    const QUESTIONS_BANK = [
+      // BLOQUE 1: HABILIDADES SOCIALES Y COMUNICACIÓN (TEMA 1)
+      {
+        id: 1,
+        block: "Bloque 1: HHSS y Comunicación",
+        question: "Atendiendo a la conceptualización de las habilidades sociales propuesta por autores como Vicente E. Caballo, Fernando Gil y J. Kelly, ¿qué rasgo define con mayor precisión su naturaleza?",
+        options: [
+          "Son un conjunto de conductas aprendidas emitidas en contextos interpersonales para expresar sentimientos, deseos u opiniones de modo adecuado a la situación y obtener refuerzo social.",
+          "Son un conjunto de rasgos temperamentales innatos y universales que permiten adaptarse automáticamente a cualquier entorno cultural sin necesidad de entrenamiento previo.",
+          "Son un conjunto de actitudes internas exclusivamente cognitivas que garantizan el éxito social con independencia del contexto situacional o de la conducta manifiesta.",
+          "Son normas rígidas de cortesía social orientadas a evitar cualquier tipo de desacuerdo o conflicto, priorizando siempre los deseos del interlocutor sobre los propios."
+        ],
+        correct: "Son un conjunto de conductas aprendidas emitidas en contextos interpersonales para expresar sentimientos, deseos u opiniones de modo adecuado a la situación y obtener refuerzo social.",
+        feedback: "Según Gil, Caballo y Kelly, las habilidades sociales son conductas aprendidas (no innatas), dependientes del contexto cultural y situacional, orientadas a objetivos y dirigidas a maximizar el refuerzo social positivo."
+      },
+      {
+        id: 2,
+        block: "Bloque 1: HHSS y Comunicación",
+        question: "¿Qué diferencia fundamental existe entre el concepto de «competencia social» y el de «comportamiento adaptativo» en el ámbito de la Educación Infantil?",
+        options: [
+          "La competencia social tiene un sentido evaluativo referido a la capacidad de adecuar el comportamiento social a una situación determinada, mientras que el comportamiento adaptativo engloba las habilidades conceptuales, sociales y prácticas para funcionar autónomamente en el entorno.",
+          "La competencia social se limita exclusivamente a la autonomía en higiene y alimentación, mientras que el comportamiento adaptativo se reduce a la empatía y al establecimiento de apego seguro.",
+          "El comportamiento adaptativo solo se desarrolla en la edad adulta en el ámbito laboral, mientras que la competencia social es exclusiva de la etapa infantil y no evoluciona posteriormente.",
+          "Ambos conceptos se refieren únicamente al procesamiento cognitivo de intenciones ajenas, diferenciándose solo en que la competencia social excluye la conducta verbal y no verbal práctica."
+        ],
+        correct: "La competencia social tiene un sentido evaluativo referido a la capacidad de adecuar el comportamiento social a una situación determinada, mientras que el comportamiento adaptativo engloba las habilidades conceptuales, sociales y prácticas para funcionar autónomamente en el entorno.",
+        feedback: "La competencia social posee un sentido evaluativo (áreas socio-afectiva, socio-cognitiva y conducta social práctica) sobre la adecuación a cada situación; el comportamiento adaptativo abarca autonomía personal/instrumental y habilidades interpersonales para responder a las exigencias cotidianas."
+      },
+      {
+        id: 3,
+        block: "Bloque 1: HHSS y Comunicación",
+        question: "En la relación entre autoconcepto, autoestima y estilos de conducta interpersonal, ¿cuál de las siguientes afirmaciones es correcta?",
+        options: [
+          "El autoconcepto constituye la dimensión cognitiva («¿quién soy yo?»), mientras que la autoestima representa la dimensión evaluativa («¿cómo me valoro?»); una autoestima baja suele promover respuestas pasivas o agresivas.",
+          "El autoconcepto es la valoración afectiva sobre uno mismo y la autoestima es el conjunto objetivo de atributos físicos e intelectuales; una autoestima baja siempre deriva únicamente en conductas inhibidas.",
+          "La conducta asertiva implica anteponer los derechos propios mediante un tono imperioso para proteger la autoestima, evitando ceder ante cualquier postura contraria del interlocutor.",
+          "El estilo pasivo o inhibido favorece las relaciones equilibradas a largo plazo porque elimina la frustración personal y evita la aparición de resentimiento acumulado."
+        ],
+        correct: "El autoconcepto constituye la dimensión cognitiva («¿quién soy yo?»), mientras que la autoestima representa la dimensión evaluativa («¿cómo me valoro?»); una autoestima baja suele promover respuestas pasivas o agresivas.",
+        feedback: "El autoconcepto es cognitivo y la autoestima evaluativa. Una autoestima ajustada favorece la asertividad (defensa respetuosa de derechos buscando acuerdos ganar-ganar), mientras que una autoestima baja propicia respuestas pasivas o agresivas."
+      },
+      {
+        id: 4,
+        block: "Bloque 1: HHSS y Comunicación",
+        question: "Una educadora infantil siente una elevada activación emocional y anticipa que las familias cuestionarán su criterio profesional antes de una reunión de aula. Según la triple dimensión de la habilidad social, ¿a qué dimensión corresponden estas variables?",
+        options: [
+          "A la dimensión personal, ya que integra las variables cognitivas y afectivas del sujeto como creencias, expectativas, esquemas de atribución y nivel de activación emocional.",
+          "A la dimensión conductual, dado que engloba únicamente las respuestas motoras, la postura corporal, los gestos y el tono de voz ejecutados durante el intercambio.",
+          "A la dimensión situacional, porque hace referencia exclusivamente al grado de formalidad del espacio físico y al contexto institucional en el que tiene lugar la tutoría.",
+          "A la dimensión paralingüística, puesto que refleja las alteraciones en la latencia de respuesta, la fluidez verbal y la claridad de dicción de la educadora."
+        ],
+        correct: "A la dimensión personal, ya que integra las variables cognitivas y afectivas del sujeto como creencias, expectativas, esquemas de atribución y nivel de activación emocional.",
+        feedback: "La triple dimensión de la habilidad social se compone de dimensión conductual (respuestas verbales/no verbales), dimensión situacional (contexto ambiental y cultural) y dimensión personal (variables cognitivas y afectivas del sujeto)."
+      },
+      {
+        id: 5,
+        block: "Bloque 1: HHSS y Comunicación",
+        question: "Respecto a la naturaleza de la comunicación humana y la relación entre el canal verbal y el no verbal en intercambios presenciales, señala la afirmación correcta:",
+        options: [
+          "La comunicación es un proceso bidireccional con feedback en el que resulta imposible no comunicar; cuando surge incongruencia entre ambos canales, el receptor tiende a creer al mensaje no verbal.",
+          "La información y la comunicación son procesos idénticos de carácter unidireccional en los que el canal verbal aporta entre el 65% y el 90% del impacto emocional cara a cara.",
+          "El silencio o la falta de respuesta en presencia de otra persona carecen de valor comunicativo porque no emplean signos lingüísticos codificados ni estructura sintáctica.",
+          "Ante una contradicción entre las palabras emitidas y los gestos corporales, el receptor otorga siempre mayor credibilidad al mensaje verbal por ser menos subjetivo."
+        ],
+        correct: "La comunicación es un proceso bidireccional con feedback en el que resulta imposible no comunicar; cuando surge incongruencia entre ambos canales, el receptor tiende a creer al mensaje no verbal.",
+        feedback: "A diferencia de la información (unidireccional), la comunicación es bidireccional, es imposible no comunicar, el canal no verbal supone el 65-90% del impacto cara a cara y prevalece en caso de incongruencia."
+      },
+      {
+        id: 6,
+        block: "Bloque 1: HHSS y Comunicación",
+        question: "En el análisis de la comunicación no verbal, ¿qué caracteriza a la «sonrisa mitigadora» de Paul Ekman y a la «miosis» pupilar?",
+        options: [
+          "La sonrisa mitigadora suaviza una crítica o mensaje desagradable para reducir la tensión en el interlocutor, mientras que la miosis es la contracción pupilar involuntaria asociada a rechazo, hostilidad o desinterés.",
+          "La sonrisa mitigadora expresa gozo genuino activando el orbicular de los ojos (Duchenne), mientras que la miosis es la dilatación pupilar consciente asociada a atracción e interés elevado.",
+          "La sonrisa mitigadora es un gesto de sumisión sin afecto positivo, mientras que la miosis responde únicamente a cambios en la iluminación ambiental sin relación con estados emocionales.",
+          "La sonrisa mitigadora busca moderar una alegría intensa que se intenta disimular, mientras que la miosis indica una activación emocional positiva y apertura hacia el hablante."
+        ],
+        correct: "La sonrisa mitigadora suaviza una crítica o mensaje desagradable para reducir la tensión en el interlocutor, mientras que la miosis es la contracción pupilar involuntaria asociada a rechazo, hostilidad o desinterés.",
+        feedback: "Según Ekman, la sonrisa mitigadora suaviza críticas o mensajes desagradables (la auténtica es Duchenne y la de moderar afecto positivo es la amortiguada). La miosis es contracción pupilar (rechazo/hostilidad) frente a la midriasis (dilatación/interés)."
+      },
+      {
+        id: 7,
+        block: "Bloque 1: HHSS y Comunicación",
+        question: "Durante una exposición ante el equipo educativo, una técnica realiza un gesto conocido culturalmente para pedir silencio con el dedo índice y, minutos después, se toca el pelo repetidamente para calmar su nerviosismo. Según Ekman y Friesen, ¿qué tipos de gestos ha empleado respectivamente?",
+        options: [
+          "Primero un gesto emblema (con traducción verbal directa y explícita en un grupo cultural) y después un gesto adaptador (orientado a autorregular emociones o manejar la tensión).",
+          "Primero un gesto ilustrador (que acompaña el discurso señalando dimensiones) y después un gesto emblema (que sustituye una frase completa de manera consciente).",
+          "Primero un gesto adaptador (destinado a satisfacer una necesidad corporal) y después un gesto ilustrador (que enfatiza los contenidos lingüísticos del mensaje).",
+          "Dos gestos ilustradores, ya que cualquier movimiento realizado con las manos durante una intervención oral cumple exclusivamente la función de subrayar el habla."
+        ],
+        correct: "Primero un gesto emblema (con traducción verbal directa y explícita en un grupo cultural) y después un gesto adaptador (orientado a autorregular emociones o manejar la tensión).",
+        feedback: "Ekman y Friesen distinguen emblemas (traducción verbal directa culturalmente compartida), ilustradores (acompañan y enfatizan el habla) y adaptadores (automanipulación para autorregular emociones o tensión)."
+      },
+      {
+        id: 8,
+        block: "Bloque 1: HHSS y Comunicación",
+        question: "Según la proxémica de E. T. Hall y las modalidades del habla en el aula infantil, ¿qué correspondencia es correcta?",
+        options: [
+          "La zona social (1,20 m a 3,65 m) se emplea en reuniones y relaciones profesionales impersonales, mientras que el habla egocéntrica permite al niño pequeño hablar para sí mismo y autorregular su acción.",
+          "La zona personal (0 a 45 cm) es la distancia habitual en reuniones de trabajo formales, mientras que el habla ejecutiva consiste en dar órdenes directas e impositivas sin margen de decisión.",
+          "La zona íntima (45 cm a 1,20 m) es adecuada para conferencias y grupos numerosos, mientras que las sugerencias y peticiones sustituyen al habla informal para evitar el vínculo afectivo.",
+          "La zona pública (entre 1,20 m y 3,65 m) se reserva para relaciones de máxima confianza, mientras que las preguntas pedagógicas buscan únicamente confirmaciones cerradas de sí o no."
+        ],
+        correct: "La zona social (1,20 m a 3,65 m) se emplea en reuniones y relaciones profesionales impersonales, mientras que el habla egocéntrica permite al niño pequeño hablar para sí mismo y autorregular su acción.",
+        feedback: "Hall establece zona íntima (0-45 cm), personal (45 cm-1,20 m), social (1,20-3,65 m) y pública (>3,65 m). El habla egocéntrica es propia del desarrollo infantil temprano para autorregular la acción."
+      },
+      {
+        id: 9,
+        block: "Bloque 1: HHSS y Comunicación",
+        question: "Respecto a los componentes paralingüísticos de la comunicación oral y las variables psicológicas del ambiente comunicativo, señala la opción correcta:",
+        options: [
+          "Una latencia de respuesta excesiva suele sugerir inseguridad y una latencia nula refleja impulsividad; por su parte, la percepción de restricción alude a las limitaciones en la libertad de movimiento o expresión.",
+          "El timbre vocal es la velocidad o ritmo de palabras por minuto que facilita la asimilación, mientras que la formalidad psicológica mide el confort térmico y el nivel de ruido ambiental del aula.",
+          "La fluidez verbal se define como el volumen o intensidad fónica adaptada al espacio, mientras que la calidez ambiental se refiere exclusivamente a la ausencia de terceros que observen la conversación.",
+          "El tiempo de habla asertivo consiste en que el educador ocupe la mayor parte de la intervención para mostrar autoridad, mientras que la familiaridad indica rigidez en las normas sociales del entorno."
+        ],
+        correct: "Una latencia de respuesta excesiva suele sugerir inseguridad y una latencia nula refleja impulsividad; por su parte, la percepción de restricción alude a las limitaciones en la libertad de movimiento o expresión.",
+        feedback: "La latencia es la pausa antes de responder (excesiva = inseguridad; nula = impulsividad). Entre las variables psicológicas del ambiente están formalidad, calidez, privacidad, familiaridad y restricción."
+      },
+      {
+        id: 10,
+        block: "Bloque 1: HHSS y Comunicación",
+        question: "En relación con el procesamiento cognitivo en la interacción social y los mecanismos de defensa, ¿qué afirmación es rigurosamente correcta?",
+        options: [
+          "Las creencias irracionales de Ellis son pensamientos absolutistas que generan ansiedad social, mientras que el altruismo, la afiliación, la anticipación, la supresión y el sentido del humor son mecanismos de defensa de adaptación.",
+          "Las expectativas de autoeficacia de Bandura miden el grado en que el sujeto atribuye sus fracasos a terceros, mientras que la negación, la proyección y la regresión son mecanismos de defensa de adaptación.",
+          "Los esquemas de Kendall son diálogos internos verbalizados en voz alta durante una discusión, mientras que la racionalización y el altruismo pertenecen conjuntamente a los mecanismos de evitación.",
+          "Las autoinstrucciones impiden la autorregulación conductual en situaciones estresantes, mientras que la supresión y el sentido del humor constituyen mecanismos de defensa de evitación."
+        ],
+        correct: "Las creencias irracionales de Ellis son pensamientos absolutistas que generan ansiedad social, mientras que el altruismo, la afiliación, la anticipación, la supresión y el sentido del humor son mecanismos de defensa de adaptación.",
+        feedback: "Ellis describe las creencias irracionales absolutistas («debo gustar a todos»). En mecanismos de defensa, los de adaptación son altruismo, supresión, afiliación, sentido del humor y anticipación; los de evitación son negación, proyección, racionalización y regresión."
+      },
+      {
+        id: 11,
+        block: "Bloque 1: HHSS y Comunicación",
+        question: "Durante una tutoría, una madre expresa preocupación por el sueño de su hija y el educador la interrumpe para darle consejos rápidos y restar importancia al asunto sin haber terminado de escucharla. ¿Qué obstáculo de la escucha activa se produce y qué estrategia debería aplicar en su lugar?",
+        options: [
+          "Se produce paternalismo o asesoramiento prematuro; debería aplicar estrategias de escucha activa como la empatía, el parafraseo de las ideas centrales y la reformulación de los sentimientos subyacentes.",
+          "Se produce dogmatismo moral; debería aplicar la lectura de pensamiento para deducir las intenciones ocultas de la madre antes de que termine su explicación.",
+          "Se produce identificación o comparación; debería centrarse únicamente en oír pasivamente los datos objetivos evitando cualquier señal vocal o verbal de retroalimentación.",
+          "Se produce una barrera fisiológica de comunicación; debería recurrir a acusaciones en segunda persona para fijar su posición profesional con mayor contundencia."
+        ],
+        correct: "Se produce paternalismo o asesoramiento prematuro; debería aplicar estrategias de escucha activa como la empatía, el parafraseo de las ideas centrales y la reformulación de los sentimientos subyacentes.",
+        feedback: "Dar consejos prematuros o minimizar el problema antes de comprender al otro es paternalismo/asesoramiento. La escucha activa requiere empatía, parafraseo (repetir ideas con palabras propias) y reformulación (explicitar sentimientos)."
+      },
+      {
+        id: 12,
+        block: "Bloque 1: HHSS y Comunicación",
+        question: "En la aplicación de un programa de entrenamiento en habilidades sociales basado en el modelo de Curran, ¿cuál es la secuencia correcta de sus fases?",
+        options: [
+          "1. Instrucciones y modelado; 2. Ensayo conductual (role-playing); 3. Feedback inmediato; 4. Moldeado y generalización al entorno real diario.",
+          "1. Generalización en el entorno real; 2. Ensayo conductual sin pautas previas; 3. Evaluación mediante sociograma; 4. Instrucciones teóricas finales.",
+          "1. Feedback correctivo; 2. Moldeado de aproximaciones sucesivas; 3. Observación pasiva sin dramatización; 4. Modelado por pares.",
+          "1. Ensayo conductual espontáneo; 2. Instrucciones teóricas; 3. Moldeado grupal; 4. Retirada del feedback para fomentar la autonomía inmediata."
+        ],
+        correct: "1. Instrucciones y modelado; 2. Ensayo conductual (role-playing); 3. Feedback inmediato; 4. Moldeado y generalización al entorno real diario.",
+        feedback: "Curran estructura el entrenamiento en HHSS en cuatro fases secuenciales: instrucciones y modelado, ensayo conductual (role-playing), feedback inmediato constructivo, y moldeado con generalización al entorno real."
+      },
+
+      // BLOQUE 2: EL GRUPO, ROLES, LIDERAZGO, MOTIVACIÓN Y EQUIPO DE TRABAJO (TEMA 2)
+      {
+        id: 13,
+        block: "Bloque 2: Grupos y Equipo",
+        question: "¿Qué elemento esencial diferencia a un «grupo» de una simple «agrupación de personas» y qué ocurre en la etapa de «maduración» del ciclo vital grupal?",
+        options: [
+          "El grupo posee conciencia colectiva, interacción comunicativa, estructura vivencial y finalidad compartida; en la etapa de maduración se alcanza la plena identificación con el grupo y se obtienen resultados óptimos.",
+          "El grupo se distingue únicamente por reunir a más de 15 personas en un mismo espacio físico; en la etapa de maduración es cuando comienzan a identificarse por primera vez los roles y funciones.",
+          "La agrupación de personas siempre tiene normas explícitas y cohesión alta, mientras que el grupo surge por coincidencia casual y en la maduración tiende de forma inevitable a la disgregación.",
+          "La diferencia radica en la presencia obligatoria de un líder formal designado externamente; en la maduración desaparece el objetivo común y se inicia el cierre definitivo del grupo."
+        ],
+        correct: "El grupo posee conciencia colectiva, interacción comunicativa, estructura vivencial y finalidad compartida; en la etapa de maduración se alcanza la plena identificación con el grupo y se obtienen resultados óptimos.",
+        feedback: "La conciencia de grupo (colectiva), la interacción y la finalidad compartida diferencian al grupo de la agrupación (S. Froufe). Las etapas son nacimiento, crecimiento (identificación de roles), maduración (plena identificación y resultados óptimos) y muerte."
+      },
+      {
+        id: 14,
+        block: "Bloque 2: Grupos y Equipo",
+        question: "Según los criterios de clasificación de grupos de Cooley, ¿cómo se caracterizan los «grupos secundarios» frente a los «grupos de sensibilización»?",
+        options: [
+          "Los grupos secundarios (como la empresa o la clase) se caracterizan por relaciones más frías, impersonales y formales, mientras que los grupos de sensibilización se crean para resolver conflictos o situaciones específicas, como una terapia.",
+          "Los grupos secundarios tienen un número muy reducido de miembros donde priman las funciones afectivas, mientras que los grupos de sensibilización tienen como único objetivo la ejecución mecánica de una tarea laboral.",
+          "Los grupos secundarios carecen de organización y surgen por simpatía en el ocio, mientras que los grupos de sensibilización se centran únicamente en estudiar la teoría de la animación sociocultural.",
+          "Los grupos secundarios engloban siempre a menos de 12 personas con alta intimidad, mientras que los grupos de sensibilización son agrupamientos involuntarios determinados por la ubicación geográfica."
+        ],
+        correct: "Los grupos secundarios (como la empresa o la clase) se caracterizan por relaciones más frías, impersonales y formales, mientras que los grupos de sensibilización se crean para resolver conflictos o situaciones específicas, como una terapia.",
+        feedback: "Según Cooley, por afecto están los primarios (afectivos, reducidos, ej. familia) y secundarios (formales, impersonales, ej. empresa/clase); por objetivos están los de trabajo (la tarea), formación (marcha interna del grupo) y sensibilización (resolución de conflictos/terapia)."
+      },
+      {
+        id: 15,
+        block: "Bloque 2: Grupos y Equipo",
+        question: "Un joven adopta las normas de vestimenta y el lenguaje de un colectivo al que no pertenece para guiar su conducta cuando siente inseguridad y también utiliza a ese colectivo para evaluar su propio comportamiento. ¿Qué tipo de grupo y funciones están operando?",
+        options: [
+          "Un grupo de referencia, que desempeña simultáneamente una función normativa (guiar y reforzar conductas y creencias) y una función comparativa (valorar la propia conducta).",
+          "Un grupo de pertenencia involuntario, que ejerce una función coercitiva sobre el sujeto obligándolo a integrarse formalmente en su estructura organizativa.",
+          "Un grupo por designación externa, cuya función principal es generar emotividad contagiosa entre más de 50 individuos con poca relación entre sí.",
+          "Una banda informal de pertenencia, que solo puede influir en las conductas y creencias del individuo si este forma parte activa de ella."
+        ],
+        correct: "Un grupo de referencia, que desempeña simultáneamente una función normativa (guiar y reforzar conductas y creencias) y una función comparativa (valorar la propia conducta).",
+        feedback: "El grupo de referencia (identificativo en valores, sin necesidad de pertenecer a él) cumple dos funciones: normativa (guía en el modo de pensar, vestir o hablar) y comparativa (sirve para valorar la propia conducta)."
+      },
+      {
+        id: 16,
+        block: "Bloque 2: Grupos y Equipo",
+        question: "En la clasificación de los roles en el seno del grupo en tres grandes categorías, ¿qué conjunto de conductas corresponde específicamente a los «roles centrados en la tarea»?",
+        options: [
+          "Tomar la iniciativa para impulsar la actividad, aportar ideas y sugerencias, buscar información, aclarar y resumir propuestas y conducir al grupo hacia la toma de decisiones.",
+          "Procurar un clima afectivo positivo, mediar para solucionar conflictos interpersonales, dar aliciente al grupo y velar por que todos asuman compromisos colectivos.",
+          "Buscar exclusivamente la satisfacción personal, manifestarse sistemáticamente en desacuerdo, manipular las decisiones e intentar ser constantemente el centro de atención.",
+          "Mantener exactamente el mismo papel fijo e invariable en todos los grupos en los que la persona participa a lo largo de su vida, con independencia de los objetivos."
+        ],
+        correct: "Tomar la iniciativa para impulsar la actividad, aportar ideas y sugerencias, buscar información, aclarar y resumir propuestas y conducir al grupo hacia la toma de decisiones.",
+        feedback: "Los roles centrados en la tarea impulsan el objetivo común (ideas, información, resúmenes, toma de decisiones); los de cohesión cuidan el clima y los compromisos; los obstaculizadores priorizan su satisfacción y boicotean el proceso. Además, los roles varían según cada grupo."
+      },
+      {
+        id: 17,
+        block: "Bloque 2: Grupos y Equipo",
+        question: "Al comparar los tres estilos clásicos de liderazgo grupal (autoritario, permisivo o laissez-faire y democrático), ¿qué consecuencia distingue específicamente al liderazgo autoritario frente al permisivo?",
+        options: [
+          "El liderazgo autoritario suele lograr buen rendimiento cuando el líder está presente pero apatía e insatisfacción en su ausencia, mientras que el permisivo genera confusión, individualismo, bajo rendimiento y riesgo de disgregación.",
+          "El liderazgo autoritario fomenta la autonomía y el rendimiento sostenido sin presencia del líder, mientras que el permisivo impone directrices rígidas con una actitud despótica o paternalista.",
+          "El liderazgo autoritario acuerda el reparto de tareas con el grupo para aumentar la creatividad, mientras que el permisivo concentra todo el poder de decisión en unos pocos miembros.",
+          "Ambos estilos generan idénticos niveles de alta cohesión y compromiso colectivo, diferenciándose únicamente en si el líder ha sido elegido por votación o impuesto por la jerarquía."
+        ],
+        correct: "El liderazgo autoritario suele lograr buen rendimiento cuando el líder está presente pero apatía e insatisfacción en su ausencia, mientras que el permisivo genera confusión, individualismo, bajo rendimiento y riesgo de disgregación.",
+        feedback: "El líder autoritario impone fines y tareas (rendimiento dependiente de su presencia; apatía sin él); el permisivo o laissez-faire no orienta (confusión, apatía, bajo rendimiento y disgregación); el democrático genera autonomía, creatividad y rendimiento sostenido."
+      },
+      {
+        id: 18,
+        block: "Bloque 2: Grupos y Equipo",
+        question: "Al elaborar e interpretar un sociograma para analizar la estructura informal de un grupo, ¿qué combinación de criterios técnicos es correcta?",
+        options: [
+          "Se representa habitualmente a los hombres con círculos y a las mujeres con triángulos unidos por flechas de atracción o rechazo; el «marginado» realiza elecciones pero no recibe ninguna, mientras que el «aislado» ni elige ni es elegido.",
+          "El sociograma analiza exclusivamente la estructura formal de tareas del equipo y permite conocer con exactitud las causas psicológicas profundas que originan cada rechazo interpersonal.",
+          "En la posición relativa de los miembros, el «marginado» no realiza elecciones pero recibe varias de sus compañeros, mientras que el «integrado» recibe la totalidad de las elecciones del grupo.",
+          "Las preguntas del cuestionario sociométrico deben ser abstractas y generales para reflejar la situación permanente del grupo en cualquier contexto futuro y no solo ante un criterio concreto."
+        ],
+        correct: "Se representa habitualmente a los hombres con círculos y a las mujeres con triángulos unidos por flechas de atracción o rechazo; el «marginado» realiza elecciones pero no recibe ninguna, mientras que el «aislado» ni elige ni es elegido.",
+        feedback: "El sociograma estudia la estructura informal (círculos/hombres, triángulos/mujeres). Distingue líder, integrado, marginado (elige pero no es elegido) y aislado (ni elige ni es elegido). Su desventaja es que muestra la posición pero no la causa, y solo respecto al criterio preguntado."
+      },
+      {
+        id: 19,
+        block: "Bloque 2: Grupos y Equipo",
+        question: "De acuerdo con las teorías vigentes sobre la motivación en el grupo (Maslow, cognitivistas, motivación intrínseca y motivación de logro), ¿cuál de las siguientes afirmaciones es correcta?",
+        options: [
+          "La motivación intrínseca surge ante estímulos novedosos que generan conflicto conceptual y curiosidad, mientras que las personas con alta motivación de logro eligen objetivos algo más difíciles pero alcanzables.",
+          "Según Maslow, las necesidades ya satisfechas son las que ejercen mayor influencia sobre la conducta actual y nunca se crean necesidades nuevas una vez cubiertas las fisiológicas.",
+          "Según la teoría de la motivación de logro, las personas con motivación de logro baja seleccionan siempre metas intermedias ajustadas a su medida para evitar el aburrimiento.",
+          "Para cultivar la motivación intrínseca en el trabajo en equipo conviene multiplicar las recompensas extrínsecas de control y evaluar únicamente los logros individuales al margen del grupo."
+        ],
+        correct: "La motivación intrínseca surge ante estímulos novedosos que generan conflicto conceptual y curiosidad, mientras que las personas con alta motivación de logro eligen objetivos algo más difíciles pero alcanzables.",
+        feedback: "La motivación intrínseca nace del conflicto conceptual/curiosidad (evitando excesivas recompensas extrínsecas de control). En logro, quienes tienen alta motivación eligen metas desafiantes pero alcanzables; los de baja motivación eligen tareas muy fáciles o muy difíciles."
+      },
+      {
+        id: 20,
+        block: "Bloque 2: Grupos y Equipo",
+        question: "¿Por qué la necesidad de pertenencia presenta aspectos tanto positivos como negativos (como la xenofobia o la exclusión) y cómo deben abordarse los conflictos derivados de ella?",
+        options: [
+          "Porque el grupo suele definirse por comparación y diferencia frente a otros («nosotros-ellos»); para resolver estos conflictos de convivencia hay que buscar lo común y tratar de variar la percepción social.",
+          "Porque la necesidad de pertenencia es una conducta exclusivamente aprendida en la adolescencia sin relación evolutiva; se resuelve eliminando cualquier vínculo grupal para fomentar el individualismo.",
+          "Porque pertenecer a un grupo reduce automáticamente la capacidad cognitiva humana; los conflictos se superan reforzando las dicotomías entre grupos para delimitar mejor sus fronteras.",
+          "Porque las personas solo buscan pertenecer a grupos cuando presentan carencias afectivas graves; la solución consiste en aplicar el castigo de la exclusión para restablecer la disciplina."
+        ],
+        correct: "Porque el grupo suele definirse por comparación y diferencia frente a otros («nosotros-ellos»); para resolver estos conflictos de convivencia hay que buscar lo común y tratar de variar la percepción social.",
+        feedback: "La necesidad de pertenencia es evolutivamente vital, pero al definirse el grupo por comparación («nosotros-ellos») puede generar amenazas o exclusión. Resolver conflictos exige superar dicotomías buscando lo común y variando la percepción social."
+      },
+      {
+        id: 21,
+        block: "Bloque 2: Grupos y Equipo",
+        question: "En el estudio de la cohesión grupal, ¿qué diferencia los factores internos de los externos y qué circunstancia suele desencadenar la disgregación del grupo?",
+        options: [
+          "Los factores internos incluyen la atracción interpersonal, los objetivos comunes y la cultura del «nosotros», y los externos el estilo del líder formal y la relación con el entorno; la disgregación surge por objetivos confusos o tensiones afectivas no resueltas.",
+          "Los factores internos se refieren a la iluminación y temperatura del local, mientras que los externos son la simpatía entre miembros; la disgregación se produce únicamente cuando el grupo alcanza su meta inicial.",
+          "La dependencia de una entidad más amplia es un factor interno de cohesión, mientras que la satisfacción de necesidades es un factor externo; la rigidez normativa garantiza siempre que el grupo no se disgregue.",
+          "La cohesión aumenta la competitividad individual dentro del grupo, mientras que la disgregación favorece el consenso rápido al reducir el número de opiniones discrepantes."
+        ],
+        correct: "Los factores internos incluyen la atracción interpersonal, los objetivos comunes y la cultura del «nosotros», y los externos el estilo del líder formal y la relación con el entorno; la disgregación surge por objetivos confusos o tensiones afectivas no resueltas.",
+        feedback: "Factores internos: atracción interpersonal, objetivos comunes, cultura/valores («nosotros»), satisfacción de necesidades. Factores externos: estilo del animador/líder formal, relación con el entorno, dependencia institucional. La disgregación aparece ante objetivos poco claros, dificultades excesivas o clima tenso sin resolver."
+      },
+      {
+        id: 22,
+        block: "Bloque 2: Grupos y Equipo",
+        question: "Dentro de los roles en un equipo de trabajo interdisciplinar, ¿cómo actúa el profesional que desempeña el rol de «todo es opinable» y cuál es la función específica del «observador»?",
+        options: [
+          "El rol de «todo es opinable» considera que cualquier aportación es mejorable (positivo salvo si eterniza las reuniones sin conclusiones), mientras que el observador analiza la dinámica y los posicionamientos del grupo para proponer mejoras.",
+          "El rol de «todo es opinable» rechaza por sistema cualquier propuesta por rivalidad personal, mientras que el observador se encarga de redactar el acta oficial y custodiar los acuerdos escritos.",
+          "El rol de «todo es opinable» permanece en silencio en estructuras muy jerarquizadas pensando que no será escuchado, mientras que el observador modera los turnos de palabra y cierra los temas.",
+          "El rol de «todo es opinable» interviene constantemente solo para obtener admiración personal, mientras que el observador impone las directrices técnicas cuando el grupo no alcanza consenso."
+        ],
+        correct: "El rol de «todo es opinable» considera que cualquier aportación es mejorable (positivo salvo si eterniza las reuniones sin conclusiones), mientras que el observador analiza la dinámica y los posicionamientos del grupo para proponer mejoras.",
+        feedback: "El rol de «todo es opinable» es constructivo si no deriva en debates interminables sin conclusiones. En roles de tarea, el coordinador-moderador organiza y modera, el secretario levanta acta y el observador analiza la dinámica y los roles para mejorar el funcionamiento."
+      },
+      {
+        id: 23,
+        block: "Bloque 2: Grupos y Equipo",
+        question: "¿Qué significa la «multiplicación cooperativa» formulada por Fernando Cembranos y José Ángel Medina y qué tipo de estructura laboral favorece el consenso real en el equipo?",
+        options: [
+          "Significa que la idea expuesta por una persona provoca otra idea en un compañero a la que no habría llegado solo, haciendo crecer la idea individual hacia una grupal; se potencia en estructuras horizontales con rol democrático.",
+          "Significa dividir mecánicamente el trabajo para que cada profesional resuelva su parte de forma aislada sin escuchar a los demás, lo cual resulta más eficiente bajo una estructura vertical autocrática.",
+          "Significa desechar de inmediato cualquier aportación individual que no resulte totalmente atractiva en su conjunto para ahorrar tiempo, llegando al consenso por poder en lugar de por acuerdo.",
+          "Significa que el número de participantes en una reunión debe duplicarse progresivamente en cada sesión bajo un liderazgo laissez-faire que evite la sistematización de datos."
+        ],
+        correct: "Significa que la idea expuesta por una persona provoca otra idea en un compañero a la que no habría llegado solo, haciendo crecer la idea individual hacia una grupal; se potencia en estructuras horizontales con rol democrático.",
+        feedback: "Cembranos y Medina definen la multiplicación cooperativa como el crecimiento de una idea individual hacia una grupal al estimular nuevas ideas en otros. El rol democrático genera estructura horizontal y consenso real (frente al consenso por poder del autocrático)."
+      },
+      {
+        id: 24,
+        block: "Bloque 2: Grupos y Equipo",
+        question: "Cuando en una reunión de equipo un profesional interviene únicamente para llevar la contraria a alguien que percibe como rival, y otro compañero deja de participar porque siente que «opinar no sirve para nada», ¿qué fenómenos comunicativos se están manifestando?",
+        options: [
+          "Comunicación de oposición en el primer caso, y escucha permanente sin respuesta por frustración en el segundo.",
+          "Comunicación de existencia («hablo, luego existo») en el primer caso, y desconexión por falta de argumentos del orador en el segundo.",
+          "Escucha paciente y activa en el primer caso, y sensación de inferioridad técnica por falta de experiencia en el segundo.",
+          "Refuerzo social entre expertos en el primer caso, y comunicación unidireccional descendente en el segundo."
+        ],
+        correct: "Comunicación de oposición en el primer caso, y escucha permanente sin respuesta por frustración en el segundo.",
+        feedback: "La comunicación de oposición responde a rivalidad personal y bloquea la tarea (la de existencia es «hablo, luego existo»). La escucha sin respuesta surge por inferioridad (menor validez), frustración («¿para qué opinar si no se tiene en cuenta?») o desconexión (oír sin escuchar a alguien pesado)."
+      },
+
+      // BLOQUE 3: TÉCNICAS GRUPALES, OBSERVACIÓN Y REUNIONES DE TRABAJO (ANA CANO)
+      {
+        id: 25,
+        block: "Bloque 3: Técnicas y Reuniones",
+        question: "Según el marco conceptual de Ana Cano Ramírez, ¿qué distingue a las «técnicas grupales» del simple «trabajo en grupo» y de la «dinámica de grupos» entendida como teoría?",
+        options: [
+          "El trabajo en grupo es cualquier acción colectiva sin exigir coordinador ni técnicas; las técnicas grupales son procedimientos para lograr productividad y gratificación grupal; y la dinámica de grupos como teoría estudia científicamente los fenómenos psicosociales del grupo.",
+          "El trabajo en grupo exige siempre la aplicación de técnicas complejas por un experto; las técnicas grupales son un fin en sí mismas; y la dinámica de grupos se reduce a juegos lúdicos para entretener a los asistentes.",
+          "Las técnicas grupales son intrínsecamente buenas o malas con independencia de quién las aplique; el trabajo en grupo solo busca productividad; y la dinámica de grupos resuelve automáticamente los conflictos sin intervención humana.",
+          "Las tres expresiones son estrictamente sinónimas en la animación sociocultural y se diferencian únicamente por el tamaño del local en el que se desarrollan las actividades colectivas."
+        ],
+        correct: "El trabajo en grupo es cualquier acción colectiva sin exigir coordinador ni técnicas; las técnicas grupales son procedimientos para lograr productividad y gratificación grupal; y la dinámica de grupos como teoría estudia científicamente los fenómenos psicosociales del grupo.",
+        feedback: "Ana Cano aclara que el trabajo en grupo solo requiere acción colectiva; las técnicas grupales son un medio (nunca un fin) para lograr productividad y gratificación; la dinámica de grupos como teoría estudia los fenómenos y leyes grupales (y como técnica los hace aflorar)."
+      },
+      {
+        id: 26,
+        block: "Bloque 3: Técnicas y Reuniones",
+        question: "Al seleccionar la técnica grupal más conveniente en función de las características del medio externo y del tamaño del grupo, ¿qué principio técnico debe observar el animador?",
+        options: [
+          "Buscar un equilibrio que permita innovar sin provocar un «efecto boomerang» (resultado contrario al buscado por inadecuación al contexto), sabiendo además que es más fácil adaptar a grupos grandes técnicas de grupos pequeños que a la inversa.",
+          "Acomodarse totalmente a las rutinas del medio institucional para evitar cualquier cambio, teniendo en cuenta que las técnicas para grandes grupos despliegan siempre mayor potencialidad en grupos muy reducidos.",
+          "Seleccionar siempre las técnicas más complejas e innovadoras aunque generen resistencia en grupos inexpertos, priorizando el lucimiento metodológico sobre las condiciones del espacio físico.",
+          "Obligar a todos los participantes a intervenir en los grupos grandes para evitar la formación de subgrupos o camarillas, prescindiendo de técnicas combinadas."
+        ],
+        correct: "Buscar un equilibrio que permita innovar sin provocar un «efecto boomerang» (resultado contrario al buscado por inadecuación al contexto), sabiendo además que es más fácil adaptar a grupos grandes técnicas de grupos pequeños que a la inversa.",
+        feedback: "Ana Cano señala que desatender el medio externo produce el «efecto boomerang» (resultado opuesto al deseado), y que en cuanto al tamaño resulta más sencillo adaptar a un grupo grande técnicas de grupos pequeños que al revés."
+      },
+      {
+        id: 27,
+        block: "Bloque 3: Técnicas y Reuniones",
+        question: "Entre las normas fundamentales para el uso de las técnicas de grupo y el diseño de una ficha técnica grupal, ¿cuál de las siguientes prácticas es correcta?",
+        options: [
+          "Las técnicas se basan en la participación voluntaria en un clima cordial y democrático, no deben experimentarse en un grupo sin haberlas ensayado previamente con otros profesionales, y su ficha debe incluir objetivos, desarrollo, recursos y variantes.",
+          "Conviene utilizar las técnicas como medio de competición para estimular el rendimiento individual, improvisando su desarrollo sin marcar límites temporales para no cortar la creatividad.",
+          "Una vez elaborada la ficha técnica, el procedimiento debe aplicarse siempre de forma estrictamente inalterable, prohibiendo cualquier adaptación o variante aunque cambien las condiciones del grupo.",
+          "Al comenzar un ejercicio, el animador debe designar obligatoriamente a la persona más tímida para que rompa el hielo, evitando preguntar «¿quién quiere comenzar?» para ganar tiempo."
+        ],
+        correct: "Las técnicas se basan en la participación voluntaria en un clima cordial y democrático, no deben experimentarse en un grupo sin haberlas ensayado previamente con otros profesionales, y su ficha debe incluir objetivos, desarrollo, recursos y variantes.",
+        feedback: "Las normas exigen clima democrático y cooperativo (no competitivo), voluntariedad («¿quién quiere comenzar?»), ensayo previo con profesionales, límites de tiempo y una ficha que recoja título, código, destinatarios, objetivos, desarrollo, recursos, lugar y variantes."
+      },
+      {
+        id: 28,
+        block: "Bloque 3: Técnicas y Reuniones",
+        question: "Dentro de la clasificación de técnicas grupales expuesta por Ana Cano (iniciación, producción, medición/evaluación y cohesión), ¿qué afirmación describe correctamente las técnicas de iniciación y las de cohesión?",
+        options: [
+          "Las técnicas de iniciación no solo se usan al nacer el grupo sino al inicio de cada sesión para crear confianza (evitando presentaciones tipo currículum), mientras que las de cohesión se orientan a la construcción, el afianzamiento y la proyección grupal.",
+          "Las técnicas de iniciación se aplican exclusivamente el primer día y buscan recopilar títulos y cargos académicos de los asistentes, mientras que las de cohesión sirven para fiscalizar el rendimiento individual de cada miembro.",
+          "Las técnicas de producción grupal evalúan el nivel de satisfacción personal, mientras que las de medición y evaluación se encargan únicamente de organizar los turnos de debate y el reparto de tareas.",
+          "Las técnicas de cohesión orientadas al afianzamiento grupal buscan proyectar al grupo hacia la sociedad externa, mientras que las de proyección grupal refuerzan las ideologías internas del equipo."
+        ],
+        correct: "Las técnicas de iniciación no solo se usan al nacer el grupo sino al inicio de cada sesión para crear confianza (evitando presentaciones tipo currículum), mientras que las de cohesión se orientan a la construcción, el afianzamiento y la proyección grupal.",
+        feedback: "Las técnicas de iniciación crean atmósfera propicia al inicio del grupo y de cada sesión (evitando el «currículum»). Las de cohesión abarcan construcción grupal (ideologías/valores), afianzamiento grupal (roles, liderazgos, redes) y proyección grupal (relación con la sociedad)."
+      },
+      {
+        id: 29,
+        block: "Bloque 3: Técnicas y Reuniones",
+        question: "La observación es el instrumental fundamental del animador para captar el proceso grupal en el «aquí y ahora». ¿Qué regla debe respetar para realizar una observación rigurosa?",
+        options: [
+          "Centrar la observación en el nivel relacional más que en el contenido, evitar implicarse personalmente, no verter sus propias proyecciones (deseos, temores o fobias) y mostrar empatía comprensiva.",
+          "Centrarse exclusivamente en el contenido literal de los argumentos verbales, implicándose emocionalmente en el debate para influir de forma directa en las decisiones del grupo.",
+          "Formular interpretaciones rápidas e intuitivas desde los primeros minutos sin necesidad de una base conceptual previa sobre los fenómenos grupales.",
+          "Observar únicamente las actitudes y posturas de los miembros del grupo, dejando fuera del análisis el propio comportamiento y estilo de liderazgo del animador."
+        ],
+        correct: "Centrar la observación en el nivel relacional más que en el contenido, evitar implicarse personalmente, no verter sus propias proyecciones (deseos, temores o fobias) y mostrar empatía comprensiva.",
+        feedback: "Las 4 reglas de la observación son: centrarse en lo relacional más que en el contenido, evitar implicación personal, evitar interpretaciones apresuradas y proyecciones propias, y mostrar empatía. Entre los 5 factores a observar está el propio animador."
+      },
+      {
+        id: 30,
+        block: "Bloque 3: Técnicas y Reuniones",
+        question: "Atendiendo a la tipología de reuniones según su objetivo, ¿qué diferencia una «reunión informativa para recoger información» de una «reunión centrada sobre el grupo»?",
+        options: [
+          "La reunión para recoger información persigue un flujo ascendente para formarse una opinión o decidir, mientras que la centrada sobre el grupo analiza la vida interna y las relaciones interpersonales sin que importe el contenido temático tratado.",
+          "La reunión para recoger información transmite directrices de forma descendente sin participación, mientras que la centrada sobre el grupo tiene como propósito principal proponer ideas creativas mediante brainstorming.",
+          "La reunión para recoger información busca superar un desacuerdo conflictivo mediante negociación estratégica, mientras que la centrada sobre el grupo aborda problemas existenciales como el sentido de la vida.",
+          "Ambas modalidades son reuniones amistosas de carácter espontáneo que no requieren preparación previa ni conocimientos psicosociales específicos por parte de quien las coordina."
+        ],
+        correct: "La reunión para recoger información persigue un flujo ascendente para formarse una opinión o decidir, mientras que la centrada sobre el grupo analiza la vida interna y las relaciones interpersonales sin que importe el contenido temático tratado.",
+        feedback: "Las reuniones informativas son descendentes (para informar) o ascendentes (para recoger información). Las centradas sobre el grupo analizan su funcionamiento interno y relaciones mediante técnicas de dinámica de grupos y requieren un profesional capacitado."
+      },
+      {
+        id: 31,
+        block: "Bloque 3: Técnicas y Reuniones",
+        question: "En la organización y desarrollo de una reunión de trabajo productiva y gratificante, ¿qué afirmación integra correctamente los aspectos materiales, el método analítico y la fase posterior?",
+        options: [
+          "Un local excesivamente pequeño provoca sensación de «sardinas en lata» (y uno enorme de «grano de arena en el desierto»); las reuniones no deberían superar las dos horas y cuarto sin descanso; el método analítico sigue cinco fases y tras la reunión hay que evitar la «flaqueza del querer».",
+          "La disposición más eficaz de las sillas es en filas escolares para que el coordinador domine visualmente al grupo; la duración ideal es de tres horas continuadas sin pausas y el éxito de la reunión concluye al aprobar el acta.",
+          "El método analítico prescinde de la definición del problema y pasa directamente a la intuición personal, mientras que la «flaqueza del querer» se refiere a la falta de ventilación e iluminación adecuada en la sala.",
+          "Los primeros quince minutos de una reunión resultan irrelevantes para el clima grupal, y las reuniones deben dejarse concluir espontáneamente conforme los asistentes se van marchando por falta de tiempo."
+        ],
+        correct: "Un local excesivamente pequeño provoca sensación de «sardinas en lata» (y uno enorme de «grano de arena en el desierto»); las reuniones no deberían superar las dos horas y cuarto sin descanso; el método analítico sigue cinco fases y tras la reunión hay que evitar la «flaqueza del querer».",
+        feedback: "El texto detalla ambos extremos espaciales, recomienda no superar 2h15m sin descanso de 10-15 min, establece 5 fases del método analítico (definición, análisis, elaboración de soluciones, selección y programa de acción) y llama «flaqueza del querer» a no llevar a la práctica lo acordado."
+      },
+      {
+        id: 32,
+        block: "Bloque 3: Técnicas y Reuniones",
+        question: "Respecto a los factores que generan la «reunionitis» y las normas formales para redactar un acta de reunión, ¿cuál de las siguientes opciones es correcta?",
+        options: [
+          "Mezclar puntos del orden del día y la falta de traducción de acuerdos en acciones alimentan la reunionitis; en el acta, el estilo es impersonal, se conserva la numeración del orden del día y, si un punto no se trata, se mantiene su espacio indicando el motivo.",
+          "La reunionitis se produce únicamente antes de la reunión por falta de convocatoria; en el acta deben transcribirse literalmente todas las opiniones personales con nombre propio y eliminarse del documento los puntos que no dio tiempo a tratar.",
+          "En todas las actas posteriores a la primera reunión, el primer punto del orden del día es siempre «ruegos y preguntas» y el último punto es la «lectura y aprobación del acta anterior».",
+          "El acta queda definitivamente aprobada por todo el grupo con la sola firma del secretario en el pie del documento, sin necesidad de validación en la sesión siguiente."
+        ],
+        correct: "Mezclar puntos del orden del día y la falta de traducción de acuerdos en acciones alimentan la reunionitis; en el acta, el estilo es impersonal, se conserva la numeración del orden del día y, si un punto no se trata, se mantiene su espacio indicando el motivo.",
+        feedback: "La reunionitis tiene causas antes, durante (mezclar puntos, no concretar, falta de disciplina) y después (no ejecutar acuerdos). El acta es impersonal (salvo petición expresa o relevancia), sigue la numeración del orden del día, deja constancia de puntos no tratados y requiere aprobación del grupo en la siguiente sesión."
+      },
+
+      // BLOQUE 4: TÉCNICAS ESPECÍFICAS Y DINÁMICAS PRÁCTICAS (UOC Y DOSSIER)
+      {
+        id: 33,
+        block: "Bloque 4: Dinámicas Prácticas",
+        question: "Según el módulo de Técnicas y Prácticas de Dinámicas de Grupos (UOC), ¿qué significan etimológicamente «téchne» y «dynamis» y cuál es la clave de intervención grupal del programa antibullying finlandés KiVa?",
+        options: [
+          "«Téchne» significa arte o ciencia y «dynamis» significa fuerza; el programa KiVa busca que los compañeros no apoyen al acosador ni acepten el acoso en silencio, sino que respalden a la víctima y lo comuniquen.",
+          "«Téchne» significa interacción y «dynamis» significa norma; el programa KiVa consiste en aislar terapéuticamente al agresor fuera del centro escolar sin intervenir sobre el resto del grupo-clase.",
+          "«Téchne» significa juego lúdico y «dynamis» significa liderazgo; el programa KiVa se aplica exclusivamente en el ámbito organizacional para reducir el estrés laboral en empresas.",
+          "«Téchne» significa evaluación y «dynamis» significa conflicto; el programa KiVa se basa en evitar cualquier dinámica de animación grupal para mantener la disciplina autoritaria en el aula."
+        ],
+        correct: "«Téchne» significa arte o ciencia y «dynamis» significa fuerza; el programa KiVa busca que los compañeros no apoyen al acosador ni acepten el acoso en silencio, sino que respalden a la víctima y lo comuniquen.",
+        feedback: "Téchne = arte/ciencia; dynamis = fuerza (interacciones en el grupo). El programa KiVa (Universidad de Turku) moviliza al grupo de iguales para que no refuerce ni silencie el acoso, apoyando a la víctima y denunciando la situación."
+      },
+      {
+        id: 34,
+        block: "Bloque 4: Dinámicas Prácticas",
+        question: "Al comparar las técnicas de presentación y de animación e integración descritas en el material de la UOC, ¿qué enunciado describe correctamente su mecánica?",
+        options: [
+          "En «La telaraña» el ovillo recorre luego el camino inverso repitiendo los datos del lanzador para trabajar memoria y escucha, mientras que en «Esto me recuerda» quien tarde más de cuatro segundos en responder da una prenda o sale del ejercicio.",
+          "En «El retrato» cada participante fotografía a un compañero para evaluar sus defectos laborales, mientras que en «El correo» todos los participantes permanecen sentados sin cambiar de silla durante toda la sesión.",
+          "En «El cuento vivo» está prohibida la construcción colectiva espontánea del relato, mientras que las técnicas de animación deben usarse de forma masiva y constante porque nunca afectan a la seriedad de las actividades.",
+          "En «Presentación por fotografía» el coordinador asigna autoritariamente una imagen a cada asistente sin permitir preguntas posteriores entre los participantes del círculo."
+        ],
+        correct: "En «La telaraña» el ovillo recorre luego el camino inverso repitiendo los datos del lanzador para trabajar memoria y escucha, mientras que en «Esto me recuerda» quien tarde más de cuatro segundos en responder da una prenda o sale del ejercicio.",
+        feedback: "En «La telaraña» se deshace el recorrido inverso repitiendo los datos del lanzador; en «Esto me recuerda» existe el límite de 4 segundos. Además, el uso excesivo de técnicas de animación puede afectar a la seriedad de la sesión."
+      },
+      {
+        id: 35,
+        block: "Bloque 4: Dinámicas Prácticas",
+        question: "¿Qué diferencia metodológica clave existe entre un «grupo de discusión» (Krueger; Suárez) y un «grupo de formación» o training group (Bradford; Fabra)?",
+        options: [
+          "El grupo de discusión reúne a 7-10 personas homogéneas con un guion previo para recoger datos cualitativos en seis fases (hasta informe y validación), mientras que el grupo de formación (8-12 personas, unas 30 horas) es relativamente desestructurado, sin roles previos definidos y centrado en aprender de la propia conducta grupal.",
+          "El grupo de discusión carece de cualquier planificación o transcripción del discurso, mientras que el grupo de formación exige un coordinador altamente directivo que asigna papeles rígidos desde el primer minuto.",
+          "El grupo de discusión se utiliza exclusivamente para terapia familiar de larga duración, mientras que el grupo de formación dura exactamente seis minutos y requiere grupos de más de veinte personas.",
+          "En el grupo de discusión el investigador interviene constantemente dirigiendo las respuestas de los asistentes, mientras que en el grupo de formación la asistencia de los participantes es opcional e intermitente."
+        ],
+        correct: "El grupo de discusión reúne a 7-10 personas homogéneas con un guion previo para recoger datos cualitativos en seis fases (hasta informe y validación), mientras que el grupo de formación (8-12 personas, unas 30 horas) es relativamente desestructurado, sin roles previos definidos y centrado en aprender de la propia conducta grupal.",
+        feedback: "El grupo de discusión (7-10 personas homogéneas, clima no directivo, 6 fases de Suárez: exploratoria, preparación, aplicación, análisis, informe y validación) busca datos cualitativos. El grupo de formación (8-12 personas, ~30h, desestructurado, sin roles previos, compromiso de asistencia) analiza las transacciones grupales."
+      },
+      {
+        id: 36,
+        block: "Bloque 4: Dinámicas Prácticas",
+        question: "Respecto a las técnicas de contenidos temáticos «Método del caso» (Bruner) y «Phillips 66» (J. Donald Phillips), ¿cuál de las siguientes afirmaciones es correcta?",
+        options: [
+          "El método del caso favorece el aprendizaje por descubrimiento analizando situaciones reales en cuatro fases hasta consensuar la mejor alternativa, mientras que Phillips 66 divide grupos numerosos (>20 personas) en subgrupos de 6 que debaten 6 minutos para lograr participación democrática.",
+          "El método del caso exige que el relato omita el orden cronológico para confundir al alumnado, mientras que Phillips 66 solo funciona eficazmente en grupos reducidos de entre 4 y 6 personas en total.",
+          "En Phillips 66 cada subgrupo de 6 personas dispone de 60 minutos para elaborar un informe escrito sin portavoz, mientras que el método del caso está restringido únicamente a la etapa de Educación Infantil.",
+          "El método del caso busca que el docente dicte la única solución válida sin debate previo, mientras que Phillips 66 impide sintetizar conclusiones comunes en la puesta en común final."
+        ],
+        correct: "El método del caso favorece el aprendizaje por descubrimiento analizando situaciones reales en cuatro fases hasta consensuar la mejor alternativa, mientras que Phillips 66 divide grupos numerosos (>20 personas) en subgrupos de 6 que debaten 6 minutos para lograr participación democrática.",
+        feedback: "Bruner vincula el método del caso al aprendizaje por descubrimiento (4 fases: enumerar hechos, identificar alternativas, valorar/comparar y seleccionar la mejor). Phillips 66 (6 personas, 6 minutos) promueve participación democrática rápida en grupos >20 personas."
+      },
+      {
+        id: 37,
+        block: "Bloque 4: Dinámicas Prácticas",
+        question: "En la aplicación de la técnica psicodramática del «juego de roles» (role-playing), creada por Moreno, ¿cuál es el orden correcto de sus cinco fases y cómo debe iniciarse la última fase?",
+        options: [
+          "Motivación, organización, preparación de la dramatización, dramatización y debate; en el debate intervienen primero los actores explicando cómo se han sentido y visto, y después los observadores.",
+          "Organización, dramatización directa sin preparación, motivación, debate y evaluación anónima; en el debate intervienen primero los observadores juzgando los errores técnicos de los actores.",
+          "Preparación de guiones memorizados, ensayo repetitivo, motivación, actuación y cierre sin debate para evitar incomodar a los voluntarios.",
+          "Motivación, selección obligatoria de los personajes más tímidos, actuación con interrupciones continuas del coordinador, organización y debate centrado solo en el contenido teórico."
+        ],
+        correct: "Motivación, organización, preparación de la dramatización, dramatización y debate; en el debate intervienen primero los actores explicando cómo se han sentido y visto, y después los observadores.",
+        feedback: "Moreno creó el role-playing (llevado a educación infantil en los años 60). Sus 5 fases son: motivación, organización, preparación (voluntarios), dramatización (espontánea, sin guion) y debate (primero hablan los actores sobre cómo se sintieron y luego los espectadores)."
+      },
+      {
+        id: 38,
+        block: "Bloque 4: Dinámicas Prácticas",
+        question: "Acerca de las técnicas de cierre propuestas en el documento de la UOC («Resolución de problemas», «La palabra» y «El completamiento de frases»), ¿qué característica es correcta?",
+        options: [
+          "Sirven para evaluar si se cumplieron las metas y el funcionamiento grupal, por lo general no se acostumbra a realizar una discusión sobre sus resultados, y «El completamiento de frases» se realiza de forma individual y anónima.",
+          "Exigen abrir un debate extenso y obligatorio sobre cada respuesta obtenida para consensuar una calificación numérica de cada miembro del grupo.",
+          "En «La palabra» los participantes redactan un informe anónimo de varias páginas, mientras que en «El completamiento de frases» deben consultar con sus compañeros antes de escribir su nombre en la hoja.",
+          "En «Resolución de problemas» cada participante trabaja de forma totalmente aislada con su tarjeta sin exponer nunca los conflictos ni las soluciones al resto de los grupos."
+        ],
+        correct: "Sirven para evaluar si se cumplieron las metas y el funcionamiento grupal, por lo general no se acostumbra a realizar una discusión sobre sus resultados, y «El completamiento de frases» se realiza de forma individual y anónima.",
+        feedback: "Las técnicas de cierre evalúan logros y proceso (incluido el rol del coordinador) y habitualmente no abren discusión sobre sus resultados. «La palabra» recoge una palabra por persona en ronda; «El completamiento de frases» es individual y anónimo."
+      },
+      {
+        id: 39,
+        block: "Bloque 4: Dinámicas Prácticas",
+        question: "Analizando las dinámicas de aprendizaje cooperativo recogidas en el Dossier de Dinámicas de Grupo, ¿qué correspondencia entre dinámica y procedimiento es exacta?",
+        options: [
+          "En «Lápices al centro» se debate 5 minutos con los lápices en el centro y luego se escribe individualmente sin hablar; en «1, 2, 4» se responde primero solo, luego en pareja y finalmente se unifica en equipo; y en «El juego de la NASA» el oxígeno (1.º) y el agua (2.º) encabezan la supervivencia en la Luna.",
+          "En «Lápices al centro» los alumnos escriben mientras hablan todos a la vez; en «El folio giratorio» cada integrante usa una hoja distinta sin ver lo que escribe el compañero; y en «El juego de la NASA» la brújula y las cerillas ocupan los primeros puestos.",
+          "En el método del rompecabezas («Divide y vencerás») todos los miembros del equipo investigan exactamente la misma parte idéntica del temario para competir entre sí por la mejor nota.",
+          "En «Voy, observo con cuidado y comparto» (dictado por relevos) el alumno número 1 dicta todo el texto completo de principio a fin sin necesidad de comprobar si sus compañeros lo han escrito correctamente."
+        ],
+        correct: "En «Lápices al centro» se debate 5 minutos con los lápices en el centro y luego se escribe individualmente sin hablar; en «1, 2, 4» se responde primero solo, luego en pareja y finalmente se unifica en equipo; y en «El juego de la NASA» el oxígeno (1.º) y el agua (2.º) encabezan la supervivencia en la Luna.",
+        feedback: "En «Lápices al centro» primero se debate (sin lápiz) y luego se escribe en silencio; «1, 2, 4» pasa de individual a pareja y cuarteto; en «El juego de la NASA» los objetos prioritarios son oxígeno (1) y agua (2), mientras que brújula (14) y cerillas (15) son inútiles en la Luna."
+      },
+      {
+        id: 40,
+        block: "Bloque 4: Dinámicas Prácticas",
+        question: "Respecto a las dinámicas del Dossier aplicables a Educación Infantil y al desarrollo socioemocional, ¿qué emparejamiento entre actividad, finalidad y desarrollo es correcto?",
+        options: [
+          "«Piedra de la paz» (desde Infantil) otorga el turno de palabra para expresar vivencias y buscar una solución conjunta a un conflicto; «¿Qué hay bajo la sábana?» (desde 4 años) trabaja cooperación y discriminación táctil pasando objetos bajo una tela.",
+          "«Piedra de la paz» es exclusiva de Bachillerato y sirve para debatir sobre tertulias políticas; «Fuera etiquetas» se diseña para bebés de 1 año con el fin de mejorar la motricidad gruesa.",
+          "En «El árbol» los compañeros escriben en las raíces los defectos del alumno y en las ramas las normas que incumple para fomentar la autocrítica severa en Primaria.",
+          "«Oposición asertiva» tiene como objetivo enseñar al alumnado a aceptar siempre cualquier propuesta de sus amistades para mantener la cohesión grupal sin generar malestar."
+        ],
+        correct: "«Piedra de la paz» (desde Infantil) otorga el turno de palabra para expresar vivencias y buscar una solución conjunta a un conflicto; «¿Qué hay bajo la sábana?» (desde 4 años) trabaja cooperación y discriminación táctil pasando objetos bajo una tela.",
+        feedback: "«Piedra de la paz» (desde Infantil) regula el turno de palabra en conflictos para buscar soluciones conjuntas; «¿Qué hay bajo la sábana?» (desde 4 años) desarrolla discriminación táctil y cooperación. «El árbol» recoge cualidades (raíces) y buenas acciones (ramas); «Oposición asertiva» enseña a decir NO de forma asertiva."
+      }
+    ];
+
+    // Estado central de la aplicación
+    const state = {
+      activeQuestions: [], // 40 preguntas barajadas con sus 4 opciones barajadas
+      userAnswers: {},     // { [questionId]: string }
+      flaggedIds: new Set(), // IDs de preguntas marcadas para revisar (estilo Moodle)
+      isSubmitted: false,  // true tras corregir
+      activeFilter: 'all', // 'all' | 'correct' | 'wrong' | 'blank' | 'flagged'
+    };
+
+    const OPTION_LETTERS = ['a', 'b', 'c', 'd'];
+
+    // Referencias DOM
+    const examContainer = document.getElementById('exam-container');
+    const headerAnsweredEl = document.getElementById('header-answered');
+    const headerBlankEl = document.getElementById('header-blank');
+    const headerFlaggedEl = document.getElementById('header-flagged');
+    const bottomAnsweredEl = document.getElementById('bottom-answered');
+    const bottomBlankEl = document.getElementById('bottom-blank');
+    const bottomFlaggedEl = document.getElementById('bottom-flagged');
+    const progressBarEl = document.getElementById('progress-bar');
+
+    const headerSubmitBtn = document.getElementById('header-submit-btn');
+    const headerRestartBtn = document.getElementById('header-restart-btn');
+    const bottomSubmitBtn = document.getElementById('bottom-submit-btn');
+    const bottomActionsEl = document.getElementById('bottom-actions');
+    const resultsPanelEl = document.getElementById('results-panel');
+    const resultsRestartBtn = document.getElementById('results-restart-btn');
+    const emptyFilterMsgEl = document.getElementById('empty-filter-msg');
+
+    // Referencias del modal
+    const confirmModalEl = document.getElementById('confirm-modal');
+    const modalDescriptionEl = document.getElementById('modal-description');
+    const modalCancelBtn = document.getElementById('modal-cancel-btn');
+    const modalConfirmBtn = document.getElementById('modal-confirm-btn');
+
+    /**
+     * Baraja una copia de un array usando Fisher-Yates.
+     * @param {Array} arr
+     * @returns {Array}
+     */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * Formatea un número con 2 decimales y coma española.
+     * @param {number} value
+     * @returns {string}
+     */
+    function formatNum(value) {
+      return value.toFixed(2).replace('.', ',');
+    }
+
+    /**
+     * Devuelve clases de color para la etiqueta de bloque temático.
+     * @param {string} block
+     * @returns {string}
+     */
+    function getBlockBadgeClass(block) {
+      if (block.includes('Bloque 1')) {
+        return 'bg-blue-50 text-blue-700 border-blue-200';
+      }
+      if (block.includes('Bloque 2')) {
+        return 'bg-indigo-50 text-indigo-700 border-indigo-200';
+      }
+      if (block.includes('Bloque 3')) {
+        return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      }
+      return 'bg-purple-50 text-purple-700 border-purple-200';
+    }
+
+    /**
+     * Inicializa o reinicia el examen barajando las 40 preguntas y las 4 opciones de cada una.
+     */
+    function initExam() {
+      try {
+        const shuffledQuestions = shuffleArray(QUESTIONS_BANK);
+        state.activeQuestions = shuffledQuestions.map((item) => ({
+          ...item,
+          displayOptions: shuffleArray(item.options),
+        }));
+
+        state.userAnswers = {};
+        state.flaggedIds = new Set();
+        state.isSubmitted = false;
+        state.activeFilter = 'all';
+
+        // Restaurar interfaz
+        resultsPanelEl.classList.add('hidden');
+        emptyFilterMsgEl.classList.add('hidden');
+        bottomActionsEl.classList.remove('hidden');
+        headerSubmitBtn.classList.remove('hidden');
+        headerRestartBtn.classList.add('hidden');
+
+        updateProgress();
+        renderQuestions();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        console.error('Error al inicializar el simulacro:', err);
+      }
+    }
+
+    /**
+     * Actualiza contadores de respondidas, en blanco, marcadas y la barra de progreso.
+     */
+    function updateProgress() {
+      const total = state.activeQuestions.length;
+      const answered = Object.keys(state.userAnswers).length;
+      const blank = total - answered;
+      const flagged = state.flaggedIds.size;
+      const pct = total > 0 ? (answered / total) * 100 : 0;
+
+      headerAnsweredEl.textContent = answered;
+      headerBlankEl.textContent = blank;
+      headerFlaggedEl.textContent = flagged;
+
+      bottomAnsweredEl.textContent = answered;
+      bottomBlankEl.textContent = blank;
+      bottomFlaggedEl.textContent = flagged;
+
+      progressBarEl.style.width = `${pct}%`;
+    }
+
+    /**
+     * Selecciona una opción o la desmarca si ya estaba seleccionada (para dejarla en blanco).
+     * @param {number} questionId
+     * @param {string} optionText
+     */
+    function handleSelectOption(questionId, optionText) {
+      if (state.isSubmitted) return;
+
+      if (state.userAnswers[questionId] === optionText) {
+        delete state.userAnswers[questionId];
+      } else {
+        state.userAnswers[questionId] = optionText;
+      }
+
+      updateProgress();
+      renderQuestions();
+    }
+
+    /**
+     * Alterna la bandera visual "Marcar pregunta" (estilo Moodle).
+     * @param {number} questionId
+     */
+    function handleToggleFlag(questionId) {
+      if (state.flaggedIds.has(questionId)) {
+        state.flaggedIds.delete(questionId);
+      } else {
+        state.flaggedIds.add(questionId);
+      }
+      updateProgress();
+
+      // Si ya está corregido, actualizar contador del filtro "Marcadas"
+      if (state.isSubmitted) {
+        document.getElementById('count-flagged').textContent = state.flaggedIds.size;
+      }
+      renderQuestions();
+    }
+
+    /**
+     * Determina el estado de corrección de una pregunta.
+     * @param {Object} q
+     * @returns {'correct' | 'wrong' | 'blank'}
+     */
+    function getQuestionStatus(q) {
+      const selected = state.userAnswers[q.id];
+      if (!selected) return 'blank';
+      return selected === q.correct ? 'correct' : 'wrong';
+    }
+
+    /**
+     * Renderiza las tarjetas de preguntas respetando el estado actual y los filtros activos.
+     */
+    function renderQuestions() {
+      examContainer.innerHTML = '';
+      let visibleCount = 0;
+
+      state.activeQuestions.forEach((q, idx) => {
+        const selected = state.userAnswers[q.id] || null;
+        const isFlagged = state.flaggedIds.has(q.id);
+        const status = state.isSubmitted ? getQuestionStatus(q) : null;
+
+        // Aplicar filtros en modo revisión
+        if (state.isSubmitted) {
+          if (state.activeFilter === 'flagged' && !isFlagged) return;
+          if (
+            state.activeFilter !== 'all' &&
+            state.activeFilter !== 'flagged' &&
+            status !== state.activeFilter
+          ) {
+            return;
+          }
+        }
+
+        visibleCount++;
+
+        const card = document.createElement('article');
+        let borderClasses = isFlagged && !state.isSubmitted
+          ? 'border-amber-300 ring-1 ring-amber-100'
+          : 'border-slate-200';
+
+        if (state.isSubmitted) {
+          if (status === 'correct') borderClasses = 'border-emerald-300 ring-1 ring-emerald-100';
+          else if (status === 'wrong') borderClasses = 'border-rose-300 ring-1 ring-rose-100';
+          else borderClasses = 'border-slate-300';
+        }
+
+        card.className = `bg-white rounded-2xl border ${borderClasses} shadow-sm p-5 sm:p-6 transition`;
+
+        // Cabecera de la tarjeta: número + bloque temático + estado + bandera Moodle
+        const metaRow = document.createElement('div');
+        metaRow.className = 'flex flex-wrap items-center justify-between gap-2 mb-3.5';
+
+        const leftMeta = document.createElement('div');
+        leftMeta.className = 'flex flex-wrap items-center gap-2';
+
+        const numLabel = document.createElement('span');
+        numLabel.className = 'inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold';
+        numLabel.textContent = `Pregunta ${idx + 1}`;
+
+        const blockBadge = document.createElement('span');
+        blockBadge.className = `inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${getBlockBadgeClass(q.block)}`;
+        blockBadge.textContent = q.block;
+
+        leftMeta.appendChild(numLabel);
+        leftMeta.appendChild(blockBadge);
+
+        // Indicador de estado en tiempo real (antes de corregir)
+        if (!state.isSubmitted) {
+          const stateBadge = document.createElement('span');
+          if (selected !== null) {
+            stateBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 text-blue-700';
+            stateBadge.textContent = 'Respondida';
+          } else {
+            stateBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-500';
+            stateBadge.textContent = 'En blanco';
+          }
+          leftMeta.appendChild(stateBadge);
+        }
+
+        metaRow.appendChild(leftMeta);
+
+        // Controles derechos: estado de corrección y/o bandera "Marcar pregunta"
+        const rightMeta = document.createElement('div');
+        rightMeta.className = 'flex items-center gap-2';
+
+        if (state.isSubmitted) {
+          const statusBadge = document.createElement('span');
+          statusBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap';
+          if (status === 'correct') {
+            statusBadge.className += ' bg-emerald-100 text-emerald-800';
+            statusBadge.textContent = 'Correcta (+2,50 pts)';
+          } else if (status === 'wrong') {
+            statusBadge.className += ' bg-rose-100 text-rose-800';
+            statusBadge.textContent = 'Incorrecta (−0,83 pts)';
+          } else {
+            statusBadge.className += ' bg-slate-100 text-slate-600';
+            statusBadge.textContent = 'En blanco (0,00 pts)';
+          }
+          rightMeta.appendChild(statusBadge);
+        }
+
+        // Botón bandera estilo Moodle
+        const flagBtn = document.createElement('button');
+        flagBtn.type = 'button';
+        flagBtn.className = isFlagged
+          ? 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-300 hover:bg-amber-200/70 transition'
+          : 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-50 text-slate-500 border border-slate-200 hover:bg-slate-100 hover:text-slate-700 transition';
+        flagBtn.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${isFlagged ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+            <line x1="4" y1="22" x2="4" y2="15" />
+          </svg>
+          <span>${isFlagged ? 'Marcada' : 'Marcar pregunta'}</span>
+        `;
+        flagBtn.addEventListener('click', () => handleToggleFlag(q.id));
+        rightMeta.appendChild(flagBtn);
+
+        metaRow.appendChild(rightMeta);
+        card.appendChild(metaRow);
+
+        // Enunciado de la pregunta
+        const qText = document.createElement('h3');
+        qText.className = 'text-base sm:text-lg font-semibold text-slate-900 leading-snug mb-4';
+        qText.textContent = q.question;
+        card.appendChild(qText);
+
+        // Opciones a, b, c
+        const optionsList = document.createElement('div');
+        optionsList.className = 'space-y-2.5';
+
+        q.displayOptions.forEach((optText, optIndex) => {
+          const isSelected = selected === optText;
+          const isCorrectOption = optText === q.correct;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = state.isSubmitted;
+
+          let btnClasses =
+            'w-full text-left p-3.5 sm:p-4 rounded-xl border transition flex items-start gap-3 ';
+
+          if (!state.isSubmitted) {
+            if (isSelected) {
+              btnClasses += 'border-blue-500 bg-blue-50/80 text-blue-950 ring-2 ring-blue-200 cursor-pointer';
+            } else {
+              btnClasses += 'border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50 text-slate-700 cursor-pointer';
+            }
+          } else {
+            if (isCorrectOption) {
+              btnClasses += 'border-emerald-500 bg-emerald-50 text-emerald-950 font-medium';
+            } else if (isSelected && !isCorrectOption) {
+              btnClasses += 'border-rose-500 bg-rose-50 text-rose-950 font-medium';
+            } else {
+              btnClasses += 'border-slate-200 bg-slate-50/60 text-slate-500 opacity-80';
+            }
+          }
+
+          btn.className = btnClasses;
+
+          // Letra a), b), c)
+          const letterSpan = document.createElement('span');
+          let letterClass = 'inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-bold shrink-0 mt-0.5 ';
+          if (!state.isSubmitted) {
+            letterClass += isSelected ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600';
+          } else if (isCorrectOption) {
+            letterClass += 'bg-emerald-600 text-white';
+          } else if (isSelected && !isCorrectOption) {
+            letterClass += 'bg-rose-600 text-white';
+          } else {
+            letterClass += 'bg-slate-200 text-slate-500';
+          }
+          letterSpan.className = letterClass;
+          letterSpan.textContent = `${OPTION_LETTERS[optIndex]})`;
+
+          const textSpan = document.createElement('span');
+          textSpan.className = 'text-sm sm:text-base leading-snug flex-1';
+          textSpan.textContent = optText;
+
+          btn.appendChild(letterSpan);
+          btn.appendChild(textSpan);
+
+          // Etiqueta de corrección junto a la opción
+          if (state.isSubmitted) {
+            if (isCorrectOption) {
+              const mark = document.createElement('span');
+              mark.className = 'text-emerald-700 text-xs font-bold shrink-0 self-center';
+              mark.textContent = isSelected ? '✓ Tu respuesta' : '✓ Correcta';
+              btn.appendChild(mark);
+            } else if (isSelected && !isCorrectOption) {
+              const mark = document.createElement('span');
+              mark.className = 'text-rose-700 text-xs font-bold shrink-0 self-center';
+              mark.textContent = '✕ Marcada';
+              btn.appendChild(mark);
+            }
+          }
+
+          if (!state.isSubmitted) {
+            btn.addEventListener('click', () => handleSelectOption(q.id, optText));
+          }
+
+          optionsList.appendChild(btn);
+        });
+
+        card.appendChild(optionsList);
+
+        // Bloque de Retroalimentación (visible tras corregir)
+        if (state.isSubmitted) {
+          const feedbackBox = document.createElement('div');
+          feedbackBox.className = 'mt-4 p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed';
+          feedbackBox.innerHTML = `<span class="font-bold text-slate-900">Retroalimentación:</span> ${q.feedback}`;
+          card.appendChild(feedbackBox);
+        }
+
+        examContainer.appendChild(card);
+      });
+
+      if (state.isSubmitted && visibleCount === 0) {
+        emptyFilterMsgEl.classList.remove('hidden');
+      } else {
+        emptyFilterMsgEl.classList.add('hidden');
+      }
+    }
+
+    /**
+     * Abre el modal de confirmación personalizado al pulsar "Corregir examen",
+     * avisando si quedan preguntas sin responder o marcadas para revisar.
+     */
+    function requestSubmitExam() {
+      if (state.isSubmitted) return;
+
+      const total = state.activeQuestions.length;
+      const answered = Object.keys(state.userAnswers).length;
+      const unanswered = total - answered;
+      const flagged = state.flaggedIds.size;
+
+      const notices = [];
+      if (unanswered > 0) {
+        notices.push(
+          `Tienes <strong>${unanswered}</strong> ${unanswered === 1 ? 'pregunta en blanco' : 'preguntas en blanco'} (no penalizan).`
+        );
+      }
+      if (flagged > 0) {
+        notices.push(
+          `Has dejado <strong>${flagged}</strong> ${flagged === 1 ? 'pregunta marcada' : 'preguntas marcadas'} para revisar.`
+        );
+      }
+
+      if (notices.length > 0) {
+        modalDescriptionEl.innerHTML = `${notices.join(' ')} ¿Quieres volver a revisarlas o corregir el examen igualmente?`;
+      } else {
+        modalDescriptionEl.innerHTML =
+          `Has respondido las <strong>40 preguntas</strong> y no tienes ninguna marcada. ¿Confirmas que deseas corregir el examen?`;
+      }
+
+      confirmModalEl.classList.remove('hidden');
+    }
+
+    /**
+     * Cierra el modal de confirmación.
+     */
+    function closeModal() {
+      confirmModalEl.classList.add('hidden');
+    }
+
+    /**
+     * Calcula la calificación cualitativa según la puntuación sobre 100.
+     * @param {number} score100
+     * @returns {{ label: string, badgeClass: string, message: string }}
+     */
+    function getQualitativeGrade(score100) {
+      if (score100 >= 90) {
+        return {
+          label: 'Sobresaliente',
+          badgeClass: 'bg-emerald-100 text-emerald-800 border border-emerald-200',
+          message: '¡Excelente resultado! Dominas con solvencia tanto el Tema 1 como el Tema 2 en formato oficial.'
+        };
+      }
+      if (score100 >= 70) {
+        return {
+          label: 'Notable',
+          badgeClass: 'bg-blue-100 text-blue-800 border border-blue-200',
+          message: '¡Muy buen trabajo! Tienes una base sólida; revisa las preguntas falladas para asegurar el sobresaliente.'
+        };
+      }
+      if (score100 >= 50) {
+        return {
+          label: 'Aprobado',
+          badgeClass: 'bg-amber-100 text-amber-800 border border-amber-200',
+          message: 'Has superado el simulacro. Filtra por falladas, en blanco y marcadas para reforzar los puntos clave.'
+        };
+      }
+      return {
+        label: 'Suspenso',
+        badgeClass: 'bg-rose-100 text-rose-800 border border-rose-200',
+        message: 'No has alcanzado los 50 puntos mínimos. Repasa la retroalimentación de cada pregunta y realiza un nuevo intento.'
+      };
+    }
+
+    /**
+     * Corrige el examen aplicando el baremo exacto:
+     * aciertosNetos = Math.max(0, aciertos - (fallos / 3))
+     * puntuacion100 = (aciertosNetos / 40) * 100
+     * nota10 = puntuacion100 / 10
+     */
+    function gradeExam() {
+      closeModal();
+      state.isSubmitted = true;
+
+      let aciertos = 0;
+      let fallos = 0;
+      let enBlanco = 0;
+
+      state.activeQuestions.forEach((q) => {
+        const status = getQuestionStatus(q);
+        if (status === 'correct') aciertos++;
+        else if (status === 'wrong') fallos++;
+        else enBlanco++;
+      });
+
+      const penalizacionAciertos = fallos / 3;
+      const penalizacionPuntos = (penalizacionAciertos / 40) * 100;
+      const aciertosNetos = Math.max(0, aciertos - penalizacionAciertos);
+      const puntuacion100 = (aciertosNetos / 40) * 100;
+      const nota10 = puntuacion100 / 10;
+
+      const qualitative = getQualitativeGrade(puntuacion100);
+
+      // Actualizar panel de resultados
+      document.getElementById('score-100').textContent = formatNum(puntuacion100);
+      document.getElementById('score-10').textContent = formatNum(nota10);
+      document.getElementById('stat-correct').textContent = aciertos;
+      document.getElementById('stat-correct-pts').textContent = `+${formatNum(aciertos * 2.5)} pts`;
+      document.getElementById('stat-wrong').textContent = fallos;
+      document.getElementById('stat-blank').textContent = enBlanco;
+      document.getElementById('stat-penalty-pts').textContent = `−${formatNum(penalizacionPuntos)} pts`;
+      document.getElementById('stat-penalty-net').textContent = `${formatNum(penalizacionAciertos)} aciertos restados`;
+
+      const gradeBadgeEl = document.getElementById('grade-badge');
+      gradeBadgeEl.className = `inline-flex items-center px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider ${qualitative.badgeClass}`;
+      gradeBadgeEl.textContent = qualitative.label;
+      document.getElementById('result-message').textContent = qualitative.message;
+
+      document.getElementById('formula-detail').innerHTML =
+        `Aciertos netos: <strong>${formatNum(aciertosNetos)}</strong> (máx(0, ${aciertos} − ${fallos}/3)) · Puntuación: <strong>${formatNum(puntuacion100)} / 100</strong> · Nota: <strong>${formatNum(nota10)} / 10</strong>.`;
+
+      // Actualizar contadores de filtros
+      document.getElementById('count-all').textContent = state.activeQuestions.length;
+      document.getElementById('count-correct').textContent = aciertos;
+      document.getElementById('count-wrong').textContent = fallos;
+      document.getElementById('count-blank').textContent = enBlanco;
+      document.getElementById('count-flagged').textContent = state.flaggedIds.size;
+
+      // Mostrar resultados y ocultar botones de envío
+      resultsPanelEl.classList.remove('hidden');
+      bottomActionsEl.classList.add('hidden');
+      headerSubmitBtn.classList.add('hidden');
+      headerRestartBtn.classList.remove('hidden');
+
+      state.activeFilter = 'all';
+      updateFilterButtonsUI();
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Actualiza el estilo activo de los botones de filtro en revisión.
+     */
+    function updateFilterButtonsUI() {
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        const active = btn.dataset.filter === state.activeFilter;
+        if (active) {
+          btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-blue-600 text-white shadow-sm';
+        } else {
+          btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 hover:bg-slate-200 text-slate-700';
+        }
+      });
+    }
+
+    // Eventos principales
+    headerSubmitBtn.addEventListener('click', requestSubmitExam);
+    bottomSubmitBtn.addEventListener('click', requestSubmitExam);
+    headerRestartBtn.addEventListener('click', initExam);
+    resultsRestartBtn.addEventListener('click', initExam);
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.activeFilter = btn.dataset.filter;
+        updateFilterButtonsUI();
+        renderQuestions();
+      });
+    });
+
+    modalCancelBtn.addEventListener('click', closeModal);
+    modalConfirmBtn.addEventListener('click', gradeExam);
+    confirmModalEl.addEventListener('click', (e) => {
+      if (e.target === confirmModalEl) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !confirmModalEl.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+
+    // Arranque inicial
+    initExam();
+  </script>
+</body>
+</html>
